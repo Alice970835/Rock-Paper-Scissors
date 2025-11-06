@@ -27,22 +27,33 @@ function getHumanChoice() {
 
 
 
-let humanScore = 0
-let computerScore = 0
 
-function playRound(humanChoice,computerChoice) {
-    humanChoice = getHumanChoice()
-    computerChoice = getComputerChoice()
-    if (humanChoice.toLowerCase() === computerChoice.toLowerCase()) {
-        console.log("平局")
+function playGame() {
+    let humanScore = 0
+    let computerScore = 0
+    
+    function playRound(humanChoice,computerChoice) {
+        humanChoice = getHumanChoice()
+        computerChoice = getComputerChoice()
+        if (humanChoice.toLowerCase() === computerChoice.toLowerCase()) {
+            console.log("平局")
+        }
+        else if ((humanChoice.toLowerCase() === "rock" && computerChoice === "scissors") || (humanChoice.toLowerCase() === "scissors" && computerChoice === "paper")
+        || (humanChoice.toLowerCase() === "paper" && computerChoice === "rock")) {
+            console.log("human win")
+            humanScore ++
+        }
+        else  {
+            console.log("computer win")
+            computerScore ++
+        }
     }
-    else if (humanChoice.toLowerCase() === "rock" , computerChoice === "scissors" || humanChoice.toLowerCase() === "scissors" , computerChoice === "paper"
-    || humanChoice.toLowerCase() === "paper" , computerChoice === "rock") {
-        console.log("human win")
-        humanChoice ++
+
+    for (let i = 0 ; i < 5 ; i ++) {
+        playRound()
+        console.log(humanScore, computerScore)
     }
-    else  {
-        console.log("computer win")
-        computerScore ++
-    }
+
 }
+
+playGame()
